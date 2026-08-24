@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Employee Performance Management System
+    </title>
+
+
+    <style>
+
+        /* ====================================================
+           RESET
+        ==================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+
+        body {
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+        }
+
+
+
+        /* ====================================================
+           MAIN PAGE
+        ==================================================== */
+
+        .login-page {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                58% 42%;
+        }
+
+
+
+        /* ====================================================
+           LEFT PLATFORM AREA
+        ==================================================== */
+
+        .brand-panel {
+
+            min-height: 100vh;
+
+            position: relative;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            padding:
+                65px
+                7%;
+
+            color: white;
+
+            background:
+
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(14,165,233,0.25),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 85%,
+                    rgba(99,102,241,0.35),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #071426 0%,
+                    #0f2552 45%,
+                    #172554 70%,
+                    #312e81 100%
+                );
+        }
+
+
+        .brand-panel::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+
+            height: 500px;
+
+            border-radius: 50%;
+
+            right: -230px;
+
+            top: -230px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+        }
+
+
+        .brand-panel::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 600px;
+
+            height: 600px;
+
+            border-radius: 50%;
+
+            left: -350px;
+
+            bottom: -350px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+        }
+
+
+
+        /* ====================================================
+           BRAND CONTENT
+        ==================================================== */
+
+        .brand-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 100%;
+
+            max-width: 720px;
+        }
+
+
+
+        /* ====================================================
+           PLATFORM BADGE
+        ==================================================== */
+
+        .platform-badge {
+
+            width: fit-content;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                8px 15px;
+
+            margin-bottom: 28px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.14);
+
+            color: #bae6fd;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.4px;
+        }
+
+
+        .badge-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #22d3ee;
+
+            box-shadow:
+                0 0 14px
+                rgba(34,211,238,0.85);
+        }
+
+
+
+        /* ====================================================
+           TITLE
+        ==================================================== */
+
+        .brand-title {
+
+            max-width: 690px;
+
+            font-size:
+                clamp(
+                    46px,
+                    5vw,
+                    72px
+                );
+
+            line-height: 1.02;
+
+            letter-spacing: -2px;
+
+            font-weight: 800;
+
+            margin-bottom: 24px;
+        }
+
+
+        .highlight-text {
+
+            display: block;
+
+            width: fit-content;
+
+            margin:
+                6px 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #60a5fa,
+                    #a5b4fc
+                );
+
+            -webkit-background-clip:
+                text;
+
+            background-clip:
+                text;
+
+            color: transparent;
+        }
+
+
+
+        /* ====================================================
+           DESCRIPTION
+        ==================================================== */
+
+        .brand-description {
+
+            max-width: 620px;
+
+            color: #bdcbe0;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+
+        .brand-divider {
+
+            width: 80px;
+
+            height: 4px;
+
+            margin:
+                30px 0;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #6366f1
+                );
+        }
+
+
+
+        /* ====================================================
+           FEATURES
+        ==================================================== */
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 14px;
+        }
+
+
+        .feature-card {
+
+            min-height: 115px;
+
+            display: flex;
+
+            gap: 13px;
+
+            padding: 17px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            backdrop-filter:
+                blur(10px);
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .feature-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+
+        .feature-icon {
+
+            flex-shrink: 0;
+
+            width: 31px;
+
+            height: 31px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0891b2,
+                    #4f46e5
+                );
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        .feature-card h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+
+            color: #f8fafc;
+        }
+
+
+        .feature-card p {
+
+            font-size: 12px;
+
+            line-height: 1.55;
+
+            color: #94a3b8;
+        }
+
+
+
+        /* ====================================================
+           LEFT FOOTER
+        ==================================================== */
+
+        .brand-footer {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 24px;
+
+            margin-top: 32px;
+        }
+
+
+        .brand-stat strong {
+
+            display: block;
+
+            color: #e0f2fe;
+
+            font-size: 13px;
+        }
+
+
+        .brand-stat span {
+
+            display: block;
+
+            margin-top: 2px;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+        }
+
+
+        .footer-line {
+
+            width: 1px;
+
+            height: 35px;
+
+            background:
+                rgba(255,255,255,0.15);
+        }
+
+
+
+        /* ====================================================
+           RIGHT LOGIN SIDE
+        ==================================================== */
+
+        .login-panel {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                55px
+                65px;
+
+            background:
+
+                radial-gradient(
+                    circle at top right,
+                    rgba(99,102,241,0.10),
+                    transparent 32%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #f8fafc 65%,
+                    #eef2ff
+                );
+        }
+
+
+        .login-wrapper {
+
+            width: 100%;
+
+            max-width: 450px;
+
+            animation:
+                loginEnter
+                0.6s ease;
+        }
+
+
+
+        /* ====================================================
+           PRODUCT LOGO
+        ==================================================== */
+
+        .product-logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 48px;
+        }
+
+
+        .logo-box {
+
+            width: 50px;
+
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4338ca,
+                    #2563eb
+                );
+
+            color: white;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 12px 28px
+                rgba(79,70,229,0.27);
+        }
+
+
+        .logo-title {
+
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+        }
+
+
+        .logo-subtitle {
+
+            display: block;
+
+            margin-top: 2px;
+
+            font-size: 11px;
+
+            color: #94a3b8;
+        }
+
+
+
+        /* ====================================================
+           LOGIN TITLE
+        ==================================================== */
+
+        .secure-label {
+
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #4f46e5;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.8px;
+        }
+
+
+        .login-heading h2 {
+
+            font-size: 35px;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 8px;
+
+            color: #0f172a;
+        }
+
+
+        .login-heading p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 26px;
+        }
+
+
+
+        /* ====================================================
+           LOGIN CARD
+        ==================================================== */
+
+        .login-card {
+
+            width: 100%;
+
+            padding: 31px;
+
+            border-radius: 21px;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            border:
+                1px solid #e2e8f0;
+
+            box-shadow:
+                0 24px 65px
+                rgba(15,23,42,0.11);
+        }
+
+
+
+        /* ====================================================
+           FORM
+        ==================================================== */
+
+        .form-group {
+
+            margin-bottom: 21px;
+        }
+
+
+        .label-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 7px;
+        }
+
+
+        .label-row label {
+
+            color: #334155;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        .label-row span {
+
+            color: #94a3b8;
+
+            font-size: 10px;
+        }
+
+
+
+        /* ====================================================
+           INPUTS
+        ==================================================== */
+
+        .input-wrapper {
+
+            position: relative;
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            height: 52px;
+
+            padding:
+                0
+                47px
+                0
+                45px;
+
+            border:
+                1px solid #cbd5e1;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+
+            font-size: 13px;
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .input-wrapper input:focus {
+
+            background: white;
+
+            border-color: #6366f1;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(99,102,241,0.10);
+        }
+
+
+        .input-wrapper input::placeholder {
+
+            color: #94a3b8;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            z-index: 2;
+
+            top: 50%;
+
+            left: 15px;
+
+            transform:
+                translateY(-50%);
+
+            font-size: 15px;
+
+            pointer-events: none;
+        }
+
+
+
+        /* ====================================================
+           PASSWORD BUTTON
+        ==================================================== */
+
+        .password-toggle {
+
+            position: absolute;
+
+            top: 50%;
+
+            right: 10px;
+
+            transform:
+                translateY(-50%);
+
+            width: 32px;
+
+            height: 32px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 0;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            box-shadow: none;
+        }
+
+
+        .password-toggle:hover {
+
+            background: #eef2ff;
+        }
+
+
+
+        /* ====================================================
+           SIGN IN BUTTON
+        ==================================================== */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-top: 6px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4338ca,
+                    #2563eb
+                );
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 11px 28px
+                rgba(79,70,229,0.25);
+
+            transition:
+                0.25s ease;
+        }
+
+
+        .login-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 16px 34px
+                rgba(79,70,229,0.34);
+        }
+
+
+        .login-button:disabled {
+
+            opacity: 0.7;
+
+            cursor: wait;
+
+            transform: none;
+        }
+
+
+        .arrow {
+
+            font-size: 18px;
+        }
+
+
+
+        /* ====================================================
+           LOGIN MESSAGE
+        ==================================================== */
+
+        .login-message {
+
+            min-height: 20px;
+
+            margin-top: 15px;
+
+            border-radius: 9px;
+
+            text-align: center;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .login-message.error {
+
+            padding: 10px;
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border:
+                1px solid #fecaca;
+        }
+
+
+        .login-message.success {
+
+            padding: 10px;
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+
+
+        /* ====================================================
+           SECURITY FOOTER
+        ==================================================== */
+
+        .security-note {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            margin-top: 21px;
+
+            color: #64748b;
+        }
+
+
+        .security-badge {
+
+            width: 33px;
+
+            height: 33px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #eef2ff;
+        }
+
+
+        .security-text strong {
+
+            display: block;
+
+            font-size: 10px;
+        }
+
+
+        .security-text span {
+
+            display: block;
+
+            margin-top: 1px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+        }
+
+
+
+        /* ====================================================
+           ANIMATION
+        ==================================================== */
+
+        @keyframes loginEnter {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+
+        /* ====================================================
+           RESPONSIVE
+        ==================================================== */
+
+        @media (
+            max-width: 1000px
+        ) {
+
+            .login-page {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .brand-panel {
+
+                min-height: auto;
+
+                padding:
+                    60px
+                    7%;
+            }
+
+
+            .brand-content {
+
+                margin: auto;
+
+                max-width: 850px;
+            }
+
+
+            .login-panel {
+
+                min-height: auto;
+
+                padding:
+                    70px
+                    25px;
+            }
+
+        }
+
+
+        @media (
+            max-width: 650px
+        ) {
+
+            .brand-panel {
+
+                padding:
+                    45px
+                    22px;
+            }
+
+
+            .brand-title {
+
+                font-size: 39px;
+
+                letter-spacing: -1.3px;
+            }
+
+
+            .feature-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .brand-description {
+
+                font-size: 14px;
+            }
+
+
+            .brand-footer {
+
+                flex-wrap: wrap;
+            }
+
+
+            .login-panel {
+
+                padding:
+                    50px
+                    18px;
+            }
+
+
+            .login-card {
+
+                padding: 24px;
+            }
+
+
+            .login-heading h2 {
+
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="login-page">
+
+
+    <!-- =====================================================
+         LEFT SIDE
+    ====================================================== -->
+
+    <div class="brand-panel">
+
+
+        <div class="brand-content">
+
+
+            <div class="platform-badge">
+
+                <span class="badge-dot"></span>
+
+                WORKFORCE INTELLIGENCE PLATFORM
+
+            </div>
+
+
+
+            <h1 class="brand-title">
+
+                Employee
+
+                <span class="highlight-text">
+                    Performance
+                </span>
+
+                Management System
+
+            </h1>
+
+
+
+            <p class="brand-description">
+
+                A modern workforce intelligence platform
+                for monitoring employee performance,
+                workload, productivity, team health and
+                manager insights — all from one secure
+                dashboard.
+
+            </p>
+
+
+
+            <div class="brand-divider"></div>
+
+
+
+            <div class="feature-grid">
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Performance Analytics
+                        </h3>
+
+                        <p>
+                            Monitor employee and department
+                            performance with actionable insights.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Workload Intelligence
+                        </h3>
+
+                        <p>
+                            Understand workload distribution
+                            and identify employees at risk
+                            of overload.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Manager Insights
+                        </h3>
+
+                        <p>
+                            Generate recommendations that
+                            support smarter team decisions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Role-Based Security
+                        </h3>
+
+                        <p>
+                            Secure Admin and Manager access
+                            with dedicated permissions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="brand-footer">
+
+
+                <div class="brand-stat">
+
+                    <strong>
+                        Smarter
+                    </strong>
+
+                    <span>
+                        Performance Decisions
+                    </span>
+
+                </div>
+
+
+                <div class="footer-line"></div>
+
+
+                <div class="brand-stat">
+
+                    <strong>
+                        Better
+                    </strong>
+
+                    <span>
+                        Workforce Visibility
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         RIGHT SIDE
+    ====================================================== -->
+
+    <div class="login-panel">
+
+
+        <div class="login-wrapper">
+
+
+            <div class="product-logo">
+
+
+                <div class="logo-box">
+                    EP
+                </div>
+
+
+                <div>
+
+                    <span class="logo-title">
+                        Employee Performance
+                    </span>
+
+                    <span class="logo-subtitle">
+                        Management Platform
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="login-heading">
+
+
+                <span class="secure-label">
+                    SECURE ACCESS
+                </span>
+
+
+                <h2>
+                    Welcome back
+                </h2>
+
+
+                <p>
+
+                    Enter your credentials to access
+                    your workforce dashboard.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="login-card">
+
+
+                <form id="loginForm">
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+
+                        <div class="label-row">
+
+                            <label for="username">
+                                Username
+                            </label>
+
+                        </div>
+
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                👤
+                            </span>
+
+
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+
+                        <div class="label-row">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+
+                            <span>
+                                Protected Access
+                            </span>
+
+                        </div>
+
+
+                        <div class="input-wrapper">
+
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                id="passwordToggle"
+                                class="password-toggle"
+                            >
+                                👁
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button"
+                    >
+
+                        <span id="loginButtonText">
+                            Sign In to Dashboard
+                        </span>
+
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+
+                    </button>
+
+
+
+                    <div
+                        id="loginMessage"
+                        class="login-message"
+                    >
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+
+            <div class="security-note">
+
+
+                <div class="security-badge">
+                    🔐
+                </div>
+
+
+                <div class="security-text">
+
+                    <strong>
+                        Secure Authentication
+                    </strong>
+
+                    <span>
+                        Role-based access control enabled
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    // ========================================================
+    // PASSWORD SHOW / HIDE
+    // ========================================================
+
+    const passwordInput =
+        document.getElementById(
+            "password"
+        );
+
+
+    const passwordToggle =
+        document.getElementById(
+            "passwordToggle"
+        );
+
+
+    passwordToggle.addEventListener(
+        "click",
+        function () {
+
+            if (
+                passwordInput.type ===
+                "password"
+            ) {
+
+                passwordInput.type =
+                    "text";
+
+
+                passwordToggle.textContent =
+                    "🙈";
+
+            }
+
+            else {
+
+                passwordInput.type =
+                    "password";
+
+
+                passwordToggle.textContent =
+                    "👁";
+
+            }
+
+        }
+    );
+
+
+
+    // ========================================================
+    // LOGIN
+    // ========================================================
+
+    document
+        .getElementById(
+            "loginForm"
+        )
+        .addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const username =
+                    document
+                        .getElementById(
+                            "username"
+                        )
+                        .value
+                        .trim();
+
+
+                const password =
+                    document
+                        .getElementById(
+                            "password"
+                        )
+                        .value;
+
+
+                const message =
+                    document.getElementById(
+                        "loginMessage"
+                    );
+
+
+                const button =
+                    document.getElementById(
+                        "loginButton"
+                    );
+
+
+                const buttonText =
+                    document.getElementById(
+                        "loginButtonText"
+                    );
+
+
+                message.textContent =
+                    "";
+
+
+                message.className =
+                    "login-message";
+
+
+                button.disabled =
+                    true;
+
+
+                buttonText.textContent =
+                    "Signing in...";
+
+
+                fetch(
+                    "/login",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                username:
+                                    username,
+
+                                password:
+                                    password
+
+                            })
+
+                    }
+                )
+
+
+                .then(
+                    async response => {
+
+                        const data =
+                            await response.json();
+
+
+                        return {
+
+                            ok:
+                                response.ok,
+
+                            data:
+                                data
+
+                        };
+
+                    }
+                )
+
+
+                .then(result => {
+
+
+                    if (
+                        result.ok &&
+                        result.data.success
+                    ) {
+
+                        message.textContent =
+                            "Login successful. Opening dashboard...";
+
+
+                        message.className =
+                            "login-message success";
+
+
+                        buttonText.textContent =
+                            "Access Granted";
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "/";
+
+                            },
+                            500
+                        );
+
+                    }
+
+                    else {
+
+                        message.textContent =
+
+                            result.data.message ||
+
+                            "Invalid username or password";
+
+
+                        message.className =
+                            "login-message error";
+
+
+                        button.disabled =
+                            false;
+
+
+                        buttonText.textContent =
+                            "Sign In to Dashboard";
+
+                    }
+
+                })
+
+
+                .catch(error => {
+
+                    console.log(
+                        error
+                    );
+
+
+                    message.textContent =
+                        "Unable to connect to server.";
+
+
+                    message.className =
+                        "login-message error";
+
+
+                    button.disabled =
+                        false;
+
+
+                    buttonText.textContent =
+                        "Sign In to Dashboard";
+
+                });
+
+            }
+        );
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Employee Performance Management System
+    </title>
+
+
+    <!-- =====================================================
+         DASHBOARD CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+
+    <!-- =====================================================
+         CHART.JS
+    ====================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <div class="header-content">
+
+        <div>
+
+            <h1>
+                Employee Performance Management System
+            </h1>
+
+            <p>
+                Workforce Analytics & Performance Intelligence
+            </p>
+
+        </div>
+
+
+        <div class="user-section">
+
+            <span id="loggedInUser">
+                Loading user...
+            </span>
+
+
+            <button onclick="logoutUser()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<div class="container">
+
+
+    <!-- =====================================================
+         DASHBOARD OVERVIEW
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>
+            Dashboard Overview
+        </h2>
+
+
+        <div class="dashboard-cards">
+
+
+            <!-- TOTAL EMPLOYEES -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Total Employees
+                </h3>
+
+                <p id="totalEmployees">
+                    0
+                </p>
+
+            </div>
+
+
+            <!-- AVERAGE PERFORMANCE -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Average Performance
+                </h3>
+
+                <p id="averagePerformance">
+                    0
+                </p>
+
+            </div>
+
+
+            <!-- OVERLOADED -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Overloaded Employees
+                </h3>
+
+                <p id="overloadedEmployees">
+                    0
+                </p>
+
+            </div>
+
+
+            <!-- HIGH PERFORMERS -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    High Performers
+                </h3>
+
+                <p id="highPerformers">
+                    0
+                </p>
+
+            </div>
+
+
+            <!-- TOP PERFORMER -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Top Performer
+                </h3>
+
+                <p id="topPerformer">
+                    -
+                </p>
+
+            </div>
+
+
+            <!-- ACTIVE -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Active Employees
+                </h3>
+
+                <p id="activeEmployees">
+                    0
+                </p>
+
+            </div>
+
+
+            <!-- ON LEAVE -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    On Leave
+                </h3>
+
+                <p id="onLeaveEmployees">
+                    0
+                </p>
+
+            </div>
+
+
+            <!-- INACTIVE -->
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Inactive Employees
+                </h3>
+
+                <p id="inactiveEmployees">
+                    0
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ADD / UPDATE EMPLOYEE
+         ADMIN ONLY
+    ====================================================== -->
+
+    <section
+        class="form-section"
+        id="adminEmployeeSection"
+    >
+
+        <h2>
+            Add / Update Employee
+        </h2>
+
+
+        <form id="employeeForm">
+
+
+            <input
+                type="hidden"
+                id="employee_id"
+            >
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Employee Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter employee name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter employee email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DEPARTMENT -->
+
+            <div class="form-group">
+
+                <label for="department">
+                    Department
+                </label>
+
+                <input
+                    type="text"
+                    id="department"
+                    placeholder="Enter department"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESIGNATION -->
+
+            <div class="form-group">
+
+                <label for="designation">
+                    Designation
+                </label>
+
+                <input
+                    type="text"
+                    id="designation"
+                    placeholder="Enter designation"
+                    required
+                >
+
+            </div>
+
+
+            <!-- WORKLOAD -->
+
+            <div class="form-group">
+
+                <label for="workload">
+                    Workload (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="workload"
+                    min="0"
+                    max="100"
+                    placeholder="Enter workload"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PERFORMANCE -->
+
+            <div class="form-group">
+
+                <label for="performance_score">
+                    Performance Score
+                </label>
+
+                <input
+                    type="number"
+                    id="performance_score"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    placeholder="Enter performance score"
+                    required
+                >
+
+            </div>
+
+
+            <!-- JOINING DATE -->
+
+            <div class="form-group">
+
+                <label for="joining_date">
+                    Joining Date
+                </label>
+
+                <input
+                    type="date"
+                    id="joining_date"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MANAGER -->
+
+            <div class="form-group">
+
+                <label for="manager_id">
+                    Assign Manager
+                </label>
+
+                <select
+                    id="manager_id"
+                    required
+                >
+
+                    <option value="">
+                        Select Manager
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="form-group">
+
+                <label for="status">
+                    Employee Status
+                </label>
+
+                <select
+                    id="status"
+                    required
+                >
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="On Leave">
+                        On Leave
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="submitButton"
+            >
+                Add Employee
+            </button>
+
+
+            <p id="message"></p>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CSV IMPORT
+         ADMIN ONLY
+    ====================================================== -->
+
+    <section
+        class="csv-section"
+        id="adminCsvSection"
+    >
+
+        <h2>
+            Import Employees from CSV
+        </h2>
+
+
+        <form id="csvForm">
+
+
+            <div class="form-group">
+
+                <label for="csvFile">
+                    Select CSV File
+                </label>
+
+                <input
+                    type="file"
+                    id="csvFile"
+                    accept=".csv"
+                >
+
+            </div>
+
+
+            <button type="submit">
+                Upload CSV
+            </button>
+
+
+            <p id="csvMessage"></p>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PERFORMANCE REVIEW MODULE
+         ADMIN + MANAGER
+    ====================================================== -->
+
+    <section
+        class="performance-review-section"
+        id="performanceReviewSection"
+    >
+
+        <h2>
+            Performance Review
+        </h2>
+
+
+        <p class="section-description">
+
+            Record employee performance reviews and track
+            performance and workload changes over time.
+
+        </p>
+
+
+        <!-- =================================================
+             REVIEW FORM
+        ================================================== -->
+
+        <form id="performanceReviewForm">
+
+
+            <!-- EMPLOYEE -->
+
+            <div class="form-group">
+
+                <label for="reviewEmployee">
+                    Select Employee
+                </label>
+
+                <select
+                    id="reviewEmployee"
+                    required
+                >
+
+                    <option value="">
+                        Select Employee
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- REVIEW DATE -->
+
+            <div class="form-group">
+
+                <label for="reviewDate">
+                    Review Date
+                </label>
+
+                <input
+                    type="date"
+                    id="reviewDate"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PERFORMANCE SCORE -->
+
+            <div class="form-group">
+
+                <label for="reviewPerformanceScore">
+                    Performance Score
+                </label>
+
+                <input
+                    type="number"
+                    id="reviewPerformanceScore"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    placeholder="Enter score between 0 and 100"
+                    required
+                >
+
+            </div>
+
+
+            <!-- WORKLOAD -->
+
+            <div class="form-group">
+
+                <label for="reviewWorkload">
+                    Workload (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="reviewWorkload"
+                    min="0"
+                    max="100"
+                    placeholder="Enter workload percentage"
+                    required
+                >
+
+            </div>
+
+
+            <!-- REMARKS -->
+
+            <div class="form-group review-remarks-group">
+
+                <label for="reviewRemarks">
+                    Manager Remarks
+                </label>
+
+                <textarea
+                    id="reviewRemarks"
+                    maxlength="255"
+                    rows="4"
+                    placeholder="Enter review remarks, observations or recommendations..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- SAVE -->
+
+            <button
+                type="submit"
+                id="savePerformanceReviewButton"
+            >
+                Save Performance Review
+            </button>
+
+
+            <p id="performanceReviewMessage"></p>
+
+
+        </form>
+
+
+
+        <!-- =================================================
+             PERFORMANCE HISTORY
+        ================================================== -->
+
+        <div class="performance-history-area">
+
+
+            <div class="performance-history-header">
+
+                <div>
+
+                    <h3>
+                        Performance History
+                    </h3>
+
+                    <p>
+                        Review previous evaluations for the
+                        selected employee.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="refreshPerformanceHistory"
+                >
+                    Refresh History
+                </button>
+
+            </div>
+
+
+
+            <!-- TREND CHART -->
+
+            <div class="performance-trend-card">
+
+                <h3>
+                    Performance Trend
+                </h3>
+
+                <canvas id="performanceTrendChart"></canvas>
+
+            </div>
+
+
+
+            <!-- HISTORY RECORDS -->
+
+            <div
+                id="performanceHistory"
+                class="performance-history-list"
+            >
+
+                <div class="performance-history-empty">
+
+                    Select an employee to view performance history.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SEARCH & FILTER
+    ====================================================== -->
+
+    <section class="filter-section">
+
+        <h2>
+            Search & Filter Employees
+        </h2>
+
+
+        <div class="filters">
+
+
+            <!-- SEARCH -->
+
+            <div class="filter-group">
+
+                <label for="searchEmployee">
+                    Search Employee
+                </label>
+
+                <input
+                    type="text"
+                    id="searchEmployee"
+                    placeholder="Search by employee name"
+                >
+
+            </div>
+
+
+            <!-- DEPARTMENT -->
+
+            <div class="filter-group">
+
+                <label for="departmentFilter">
+                    Department
+                </label>
+
+                <select id="departmentFilter">
+
+                    <option value="all">
+                        All Departments
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PERFORMANCE -->
+
+            <div class="filter-group">
+
+                <label for="performanceFilter">
+                    Performance
+                </label>
+
+                <select id="performanceFilter">
+
+                    <option value="all">
+                        All Performance
+                    </option>
+
+                    <option value="Poor">
+                        Poor
+                    </option>
+
+                    <option value="Needs Improvement">
+                        Needs Improvement
+                    </option>
+
+                    <option value="Good">
+                        Good
+                    </option>
+
+                    <option value="Excellent">
+                        Excellent
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- WORKLOAD -->
+
+            <div class="filter-group">
+
+                <label for="workloadFilter">
+                    Workload
+                </label>
+
+                <select id="workloadFilter">
+
+                    <option value="all">
+                        All Workloads
+                    </option>
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                    <option value="Normal">
+                        Normal
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                    <option value="Overloaded">
+                        Overloaded
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="filter-group">
+
+                <label for="statusFilter">
+                    Employee Status
+                </label>
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="On Leave">
+                        On Leave
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         EMPLOYEES
+    ====================================================== -->
+
+    <section class="employee-section">
+
+        <h2>
+            Employees
+        </h2>
+
+
+        <p id="employeeCount">
+            Showing 0 employees
+        </p>
+
+
+        <div id="employeeList"></div>
+
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+
+
+            <button
+                id="previousPage"
+                onclick="previousPage()"
+            >
+                Previous
+            </button>
+
+
+            <div id="pageNumbers"></div>
+
+
+            <button
+                id="nextPage"
+                onclick="nextPage()"
+            >
+                Next
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DEPARTMENT ANALYSIS
+    ====================================================== -->
+
+    <section class="department-section">
+
+        <h2>
+            Department Analysis
+        </h2>
+
+
+        <div id="departmentAnalysis"></div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CHARTS
+    ====================================================== -->
+
+    <section class="charts-section">
+
+        <h2>
+            Department Performance Analytics
+        </h2>
+
+
+        <div class="chart-container">
+
+            <h3>
+                Average Performance by Department
+            </h3>
+
+            <canvas id="performanceChart"></canvas>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <h3>
+                Average Workload by Department
+            </h3>
+
+            <canvas id="workloadChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PERFORMANCE RANKING
+    ====================================================== -->
+
+    <section class="ranking-section">
+
+        <h2>
+            Employee Performance Ranking
+        </h2>
+
+
+        <div id="performanceRanking"></div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MANAGER RECOMMENDATIONS
+    ====================================================== -->
+
+    <section class="recommendation-section">
+
+        <h2>
+            Manager Recommendations
+        </h2>
+
+
+        <div id="managerRecommendations"></div>
+
+    </section>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     LOGOUT
+========================================================= -->
+
+<script>
+
+function logoutUser() {
+
+    fetch(
+        "/logout",
+        {
+            method: "POST"
+        }
+    )
+
+    .then(
+        response =>
+            response.json()
+    )
+
+    .then(data => {
+
+        if (data.success) {
+
+            window.location.href =
+                "/login";
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.log(
+            "Logout error:",
+            error
+        );
+
+    });
+
+}
+
+</script>
+
+
+
+<!-- =========================================================
+     MAIN JAVASCRIPT
+========================================================= -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+
+</html>
