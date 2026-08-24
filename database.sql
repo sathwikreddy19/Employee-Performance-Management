@@ -1,6 +1,6 @@
 -- ============================================================
 -- EMPLOYEE PERFORMANCE MANAGEMENT SYSTEM
--- DATABASE SETUP
+-- FINAL DATABASE SETUP
 -- ============================================================
 
 
@@ -21,14 +21,11 @@ CREATE TABLE IF NOT EXISTS users (
 
     user_id INT AUTO_INCREMENT PRIMARY KEY,
 
-    username VARCHAR(50) NOT NULL UNIQUE,
+    username VARCHAR(100) NOT NULL UNIQUE,
 
     password VARCHAR(255) NOT NULL,
 
-    role ENUM(
-        'admin',
-        'manager'
-    ) NOT NULL
+    role VARCHAR(20) NOT NULL
 
 );
 
@@ -47,19 +44,15 @@ CREATE TABLE IF NOT EXISTS employees (
 
     department VARCHAR(100) NOT NULL,
 
-    designation VARCHAR(100) NOT NULL,
+    designation VARCHAR(100),
 
-    workload INT NOT NULL,
+    workload INT DEFAULT 0,
 
-    performance_score DECIMAL(5,2) NOT NULL,
+    performance_score DECIMAL(5,2) DEFAULT 0.00,
 
     joining_date DATE,
 
-    status ENUM(
-        'Active',
-        'On Leave',
-        'Inactive'
-    ) NOT NULL DEFAULT 'Active',
+    status VARCHAR(20) DEFAULT 'Active',
 
     manager_id INT,
 
@@ -94,6 +87,7 @@ CREATE TABLE IF NOT EXISTS performance_records (
 
     reviewed_by INT,
 
+
     CONSTRAINT fk_performance_employee
 
         FOREIGN KEY (employee_id)
@@ -101,6 +95,7 @@ CREATE TABLE IF NOT EXISTS performance_records (
         REFERENCES employees(employee_id)
 
         ON DELETE CASCADE,
+
 
     CONSTRAINT fk_performance_reviewer
 
@@ -114,13 +109,27 @@ CREATE TABLE IF NOT EXISTS performance_records (
 
 
 -- ============================================================
--- SAMPLE USERS
--- IMPORTANT:
--- Passwords should be inserted as HASHED passwords,
--- not plain-text passwords.
+-- INDEXES
 -- ============================================================
 
--- Example structure only:
+CREATE INDEX idx_employee_manager
+ON employees(manager_id);
+
+
+-- ============================================================
+-- SAMPLE USER INFORMATION
+-- ============================================================
+
+-- IMPORTANT:
+-- Do NOT store plain-text passwords here.
+--
+-- Passwords should first be generated using:
+--
+-- generate_password_hash()
+--
+-- and only the hashed result should be stored.
+--
+-- Example:
 --
 -- INSERT INTO users
 -- (
@@ -167,7 +176,7 @@ CREATE TABLE IF NOT EXISTS performance_records (
 
 
 -- ============================================================
--- VIEW TABLES
+-- VERIFY TABLES
 -- ============================================================
 
 SHOW TABLES;
